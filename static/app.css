@@ -1,0 +1,65 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7fb;color:#202239;font:15px/1.45 "Segoe UI",sans-serif}
+nav,main{max-width:1160px;margin:auto;padding:0 28px}
+header{background:white;border-bottom:1px solid #e6e5ef}
+nav,.top,.split,.month,.actions,.filter,nav strong{display:flex;align-items:center;gap:12px}
+nav,.split{justify-content:space-between}
+nav{height:78px;color:#686b80;font-size:14px}
+nav strong{color:#1d2039;font-size:21px;letter-spacing:-.7px}
+.top{margin:32px 0 23px}
+h1,h2,h3,p{margin:0}
+h1{font-size:32px;letter-spacing:-1.3px;margin-right:auto}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px}
+h3{font-size:20px;letter-spacing:-.6px}
+button,input,select,.month{font:inherit;border:1px solid #dfdfeb;border-radius:10px;padding:10px 13px;color:inherit;background:white;min-width:0}
+button,.month a,.soft,a{cursor:pointer;text-decoration:none;font-weight:600}
+button{color:white;background:#6145d5;border-color:transparent;padding:11px 18px}
+button:hover{filter:brightness(.91)}
+a,.link{color:#5c3ed3}
+a:hover,.link:hover{text-decoration:underline}
+.month{padding:0 12px;gap:16px;min-height:46px;font-size:14px}
+.month a,.month span{font-size:23px;padding:0 5px}
+.month span{color:#c3c4d2}
+.soft{background:#efebff;color:#5235bd}
+.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:20px;align-items:start}
+section,dialog{background:white;border:1px solid #e6e6ef;border-radius:20px;padding:26px;box-shadow:0 4px 14px #27234904}
+.grid section{min-height:325px}
+.chart{background:linear-gradient(115deg,#241d52,#433286);color:white;overflow:hidden}
+.chart .split{color:#ded9ff;font-size:14px}
+.chart h2,.right strong,.right a{color:white}
+.right{text-align:right}
+.right strong{display:block;font-size:20px}
+.bars{height:116px;display:flex;gap:5px;margin:22px 0 40px;background:repeating-linear-gradient(to top,#ffffff16 0 1px,transparent 1px 38px)}
+.bars a{flex:1;position:relative;display:flex;align-items:end;justify-content:center}
+.bars small{position:absolute;bottom:-23px;color:#dfdcff;font-weight:400}
+i{display:block;border-radius:6px}
+.bars i{background:#ffffff45;width:100%;min-height:4px}
+.bars .filled{background:#bcadff}
+.bars a:hover i{background:#f7d17e}
+.blank,.empty,footer{text-align:center;color:#696d83;font-size:14px}
+.blank{padding:28px 0 4px}
+.blank b{font-size:16px;color:#34364d}
+.ring{margin:0 auto 15px;border:16px solid #efedfb;border-radius:50%;width:112px;height:112px}
+.category{display:block;margin-top:16px;color:#383a53;font-size:14px}
+.track{background:#f0f1f6;margin-top:5px;border-radius:8px}
+.track i{height:6px}
+.ledger{margin-top:22px}
+.filter{font-size:14px;gap:7px;flex-wrap:wrap}
+.filter input{width:180px}
+.row{display:grid;grid-template-columns:1.6fr 1.1fr 1fr 1fr 110px;gap:12px;align-items:center;padding:17px 6px;border-bottom:1px solid #eeeef6;overflow-wrap:anywhere}
+.labels{background:#f7f8fb;color:#656a80;margin-top:22px;font-size:13px;border-radius:8px}
+em{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.actions{justify-content:end;font-size:14px}
+.delete,.link{background:none;padding:0}
+.delete{color:#ac3550}
+.empty{padding:40px 0 20px}
+footer{padding:23px}
+dialog{width:min(440px,94vw);color:inherit}
+dialog::backdrop{background:#15133188}
+dialog p,.ledger p{margin:16px 0}
+dialog input,dialog select{display:block;width:100%;margin-top:6px}
+dialog label{font-weight:600}
+.errorlist{color:#a22540;padding-left:17px}
+[role=status]{background:#e2f5ee;color:#16573f;padding:12px;margin-top:15px;border-radius:10px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.ledger>.split{align-items:start;flex-direction:column}.grid section{min-height:0}.row{grid-template-columns:1fr 1fr}.labels{display:none}.row strong{text-align:right}.actions{justify-content:start}}
+@media(max-width:600px){nav,main{padding:0 14px}nav{height:64px}nav>span{display:none}.top{flex-wrap:wrap;margin:15px 0}h1{width:100%;font-size:26px}.month{gap:4px;margin-right:auto}.top button{padding:11px 9px;font-size:14px}section{padding:18px}.filter input{width:100%}.filter select{flex:1}.bars{gap:2px}.right strong{font-size:16px}.chart .split{flex-wrap:wrap}.row{font-size:14px}.filter>*{padding:9px}}

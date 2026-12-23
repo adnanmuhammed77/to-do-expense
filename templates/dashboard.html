@@ -1,0 +1,41 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To-Do Expense</title><link rel="stylesheet" href="{% static 'app.css' %}"></head>
+<body>
+<header><nav><strong><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#6247d9"/><path d="M8 16l7 7 13-13M17 28h10" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/></svg>To-Do Expense</strong><span>{{ today|date:"l, j F Y" }}</span></nav></header>
+<main>
+{% for msg in messages %}<p role="status">{{ msg }}</p>{% endfor %}
+<div class="top"><h1>Overview</h1>
+<div class="month">{% if prev %}<a href="{{ prev }}" aria-label="Previous month">‹</a>{% endif %}<b>{{ start|date:"F Y" }}</b>{% if next %}<a href="{{ next }}" aria-label="Next month">›</a>{% else %}<span>›</span>{% endif %}</div>
+<button onclick="document.querySelector('dialog').showModal()">＋ Add expense</button></div>
+<div class="grid">
+<section class="chart">
+<div class="split"><div>Monthly spending<h2>₹{{ total|floatformat:2 }}</h2></div>
+<div class="right">{% if spent_today != None %}Today<strong>₹{{ spent_today|floatformat:2 }}</strong>{% else %}<a href="/">Go to current month</a>{% endif %}</div></div>
+<div class="bars">{% for i,value,height in bars %}<a href="?month={{ month }}&day={{ i }}" title="{{ i }} {{ start|date:'M' }} · ₹{{ value|floatformat:2 }}" aria-label="Day {{ i }}, ₹{{ value|floatformat:2 }}"><i style="height:{{ height }}%"{% if value %} class="filled"{% endif %}></i>{% if i == 1 or i == 7 or i == 14 or i == 21 or i == 28 %}<small>{{ i }}</small>{% endif %}</a>{% endfor %}</div>
+<div class="split foot"><span>Daily spending</span><span>{{ count }} expense{{ count|pluralize }}</span></div>
+</section>
+<section><h3>By category</h3>
+{% for name,color,amount,share in breakdown %}<a class="category" href="?month={{ month }}&category={{ name|urlencode }}"><div class="split"><span>{{ name }}</span><b>₹{{ amount|floatformat:2 }}</b></div><div class="track"><i style="width:{{ share }}%;background:{{ color }}"></i></div></a>
+{% empty %}<div class="blank"><div class="ring"></div><b>No spending yet</b><p>Add an expense to see the breakdown.</p></div>{% endfor %}</section>
+</div>
+<section class="ledger"><div class="split"><h3>Expenses</h3>
+<form class="filter"><input type="hidden" name="month" value="{{ month }}"><input type="search" name="q" value="{{ q }}" placeholder="Search expenses" aria-label="Search expenses">
+<select aria-label="Day" name="day"><option value="">All days</option>{% for i,v,h in bars %}<option value="{{ i }}" {% if day == i|stringformat:"s" %}selected{% endif %}>{{ i }} {{ start|date:"M" }}</option>{% endfor %}</select>
+<select name="category" aria-label="Category"><option value="">All categories</option>{% for cat in categories %}<option {% if category == cat %}selected{% endif %}>{{ cat }}</option>{% endfor %}</select><button class="soft">Filter</button></form></div>
+{% if filtered %}<p>{{ results|length }} matched · ₹{{ subtotal|floatformat:2 }} &nbsp; <a href="?month={{ month }}">Clear filters</a></p>{% endif %}
+<div class="row labels"><span>Description</span><span>Category</span><span>Date</span><span>Amount</span><span></span></div>
+{% for e in results %}<div class="row"><b>{{ e.title }}</b><span><em style="background:{{ e.color }}"></em>{{ e.category }}</span><span>{{ e.date|date:"d M Y" }}</span><strong>₹{{ e.amount|floatformat:2 }}</strong>
+<div class="actions"><a href="{% url 'edit' e.pk %}?month={{ month }}">Edit</a><form method="post" action="{% url 'remove' e.pk %}" onsubmit="return confirm('Delete this expense permanently?')">{% csrf_token %}<button class="delete">Delete</button></form></div></div>
+{% empty %}<div class="empty">{% if filtered %}No matching expenses. Try clearing the filters.{% else %}No expenses for {{ start|date:"F" }}. <button class="link" onclick="document.querySelector('dialog').showModal()">Add your first expense</button>{% endif %}</div>{% endfor %}
+</section>
+<footer>Personal tracker &nbsp; · &nbsp; Saved on this computer &nbsp; · &nbsp; INR</footer>
+</main>
+<dialog aria-labelledby="heading"><div class="split"><h3 id="heading">{% if editing %}Edit{% else %}Add{% endif %} expense</h3><button class="soft" onclick="closeForm()" aria-label="Close">×</button></div>
+<form method="post">{% csrf_token %}{{ form.as_p }}<div class="actions"><button type="button" class="soft" onclick="closeForm()">Cancel</button><button>Save expense</button></div></form></dialog>
+<script>
+const modal=document.querySelector('dialog');
+function closeForm(){ {% if editing or form.errors %}location.href='/?month={{ month }}';{% else %}modal.close();{% endif %} }
+modal.addEventListener('cancel',e=>{e.preventDefault();closeForm()});
+{% if editing or form.errors %}modal.showModal();{% endif %}
+</script></body></html>
