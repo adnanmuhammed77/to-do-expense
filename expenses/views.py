@@ -1,9 +1,11 @@
 import calendar
+import csv
 from collections import defaultdict
 from datetime import datetime, timedelta
 
 from django import forms
 from django.contrib import messages
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.timezone import localdate
@@ -31,6 +33,21 @@ class ExpenseForm(forms.ModelForm):
 
 def month_url(day):
     return reverse('home') + day.strftime('?month=%Y-%m')
+
+
+def expense_csv(entries, month):
+    response = HttpResponse(content_type='text/csv; charset=utf-8')
+    response['Content-Disposition'] = f'attachment; filename="expenses-{month:%Y-%m}.csv"'
+    response['Cache-Control'] = 'no-store'
+    response.write(chr(0xfeff))  # Let spreadsheet apps detect UTF-8.
+    writer = csv.writer(response)
+    writer.writerow(['Date', 'Description', 'Category', 'Amount (INR)'])
+    for entry in entries:
+        title = entry.title
+        if title.lstrip().startswith(('=', '+', '-', '@')):
+            title = "'" + title
+        writer.writerow([entry.date.isoformat(), title, entry.category, f'{entry.amount:.2f}'])
+    return response
 
 
 def dashboard(request, pk=None):
@@ -71,6 +88,8 @@ def dashboard(request, pk=None):
     day = request.GET.get('day', '')
     results = [e for e in entries if (not category or category == e.category)
                and (not day or str(e.date.day) == day) and query.casefold() in e.title.casefold()]
+    if request.method == 'GET' and pk is None and request.GET.get('export') == 'csv':
+        return expense_csv(results, start)
     return render(request, 'dashboard.html', {
         'form': form, 'editing': pk, 'start': start, 'month': start.strftime('%Y-%m'),
         'prev': month_url(start - timedelta(days=1)) if start.year > 1900 or start.month > 1 else '',

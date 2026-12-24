@@ -22,7 +22,7 @@
 <section class="ledger"><div class="split"><h3>Expenses</h3>
 <form class="filter"><input type="hidden" name="month" value="{{ month }}"><input type="search" name="q" value="{{ q }}" placeholder="Search expenses" aria-label="Search expenses">
 <select aria-label="Day" name="day"><option value="">All days</option>{% for i,v,h in bars %}<option value="{{ i }}" {% if day == i|stringformat:"s" %}selected{% endif %}>{{ i }} {{ start|date:"M" }}</option>{% endfor %}</select>
-<select name="category" aria-label="Category"><option value="">All categories</option>{% for cat in categories %}<option {% if category == cat %}selected{% endif %}>{{ cat }}</option>{% endfor %}</select><button class="soft">Filter</button></form></div>
+<select name="category" aria-label="Category"><option value="">All categories</option>{% for cat in categories %}<option {% if category == cat %}selected{% endif %}>{{ cat }}</option>{% endfor %}</select><button class="soft">Filter</button><button name="export" value="csv">Export CSV</button></form></div>
 {% if filtered %}<p>{{ results|length }} matched · ₹{{ subtotal|floatformat:2 }} &nbsp; <a href="?month={{ month }}">Clear filters</a></p>{% endif %}
 <div class="row labels"><span>Description</span><span>Category</span><span>Date</span><span>Amount</span><span></span></div>
 {% for e in results %}<div class="row"><b>{{ e.title }}</b><span><em style="background:{{ e.color }}"></em>{{ e.category }}</span><span>{{ e.date|date:"d M Y" }}</span><strong>₹{{ e.amount|floatformat:2 }}</strong>

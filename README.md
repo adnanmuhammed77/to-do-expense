@@ -10,6 +10,8 @@ Click a day or category to filter the list, or search by description. You can ed
 | --- | --- |
 | ![Edit expense form](docs/screenshots/edit.png) | ![Transport expenses and subtotal](docs/screenshots/transport.png) |
 
+Use **Export CSV** to download the selected month as a spreadsheet-friendly file. The export respects the day, category and search filters. Each row includes the date, description, category and amount in INR.
+
 Screenshots use fictional data. A fresh installation starts empty.
 
 ## Run locally

@@ -35,3 +35,21 @@ class DashboardTests(TestCase):
         self.assertEqual(response.context['subtotal'], 100.25)
         self.assertEqual([e.title for e in response.context['results']], ['Taxi'])
         self.assertContains(self.client.get('/', {'month':last.strftime('%Y-%m')}), 'Tea')
+
+    def test_csv_export(self):
+        import csv
+        from io import StringIO
+
+        self.client.post('/', self.data)
+        self.client.post('/', dict(self.data, title='=Cafe, ₹', category='Other'))
+        params = {'export': 'csv', 'category': 'Other', 'day': localdate().day, 'q': 'cafe'}
+        response = self.client.get('/', params)
+        self.assertIn(localdate().strftime('expenses-%Y-%m.csv'), response['Content-Disposition'])
+        rows = list(csv.reader(StringIO(response.content.decode('utf-8-sig'))))
+        self.assertEqual(rows, [
+            ['Date', 'Description', 'Category', 'Amount (INR)'],
+            [localdate().isoformat(), "'=Cafe, ₹", 'Other', '100.25'],
+        ])
+        empty = self.client.get('/', dict(params, q='missing'))
+        self.assertEqual(empty.content.decode('utf-8-sig').splitlines(),
+                         ['Date,Description,Category,Amount (INR)'])
